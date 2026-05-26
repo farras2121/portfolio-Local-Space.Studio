@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { Globe, Zap, Briefcase } from "lucide-react" // Ikon profesional
 
 export default function Services() {
-  // Varian animasi untuk parent container (Stagger effect)
+  // Varian animasi untuk parent container (Stagger effect) dengan as const
   const containerVariants = {
     hidden: {},
     visible: {
@@ -12,9 +12,9 @@ export default function Services() {
         staggerChildren: 0.15,
       },
     },
-  }
+  } as const
 
-  // Varian animasi untuk masing-masing kartu
+  // Varian animasi untuk masing-masing kartu dengan as const agar TypeScript jinak
   const cardVariants = {
     hidden: { opacity: 0, y: 40 },
     visible: { 
@@ -22,7 +22,7 @@ export default function Services() {
       y: 0,
       transition: { duration: 0.6, ease: "easeOut" }
     },
-  }
+  } as const
 
   const servicesData = [
     {
@@ -93,7 +93,7 @@ export default function Services() {
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
               className="group rounded-3xl border border-white/5 bg-white/[0.03] p-8 backdrop-blur-md transition-all duration-300"
             >
-              {/* Icon Container (Sekarang membungkus komponen Ikon Baru) */}
+              {/* Icon Container */}
               <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 border border-indigo-500/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-indigo-600">
                 {service.icon}
               </div>
