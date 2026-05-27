@@ -14,7 +14,7 @@ export default function Navbar() {
           {/* UKURAN BARU: Naik ke h-12 w-12 (48px) & border dipertegas */}
           <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-emerald-400/30 transition-transform duration-300 group-hover:scale-105 group-hover:border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.25)] bg-[#020c07]">
             <Image
-              src="/Logo.png" // Mengarah langsung ke folder public/logo.png
+              src="/logo.png" // Mengarah langsung ke folder public/logo.png
               alt="Local Space Studio Logo"
               fill
               sizes="48px" // Mengunci alokasi piksel agar tetap tajam di layar resolusi tinggi
