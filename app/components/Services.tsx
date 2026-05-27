@@ -16,7 +16,7 @@ export default function Services() {
 
   // Varian animasi untuk masing-masing kartu dengan as const agar TypeScript jinak
   const cardVariants = {
-    hidden: { opacity: 0, y: 40 },
+    hidden: { opacity: 0, y: 30 },
     visible: { 
       opacity: 1, 
       y: 0,
@@ -24,28 +24,30 @@ export default function Services() {
     },
   } as const
 
+  // Data layanan disesuaikan dengan tema ikon warna Emerald/Mint yang segar
   const servicesData = [
     {
-      icon: <Globe className="h-6 w-6 text-indigo-400 group-hover:text-white transition-colors duration-300" />,
+      icon: <Globe className="h-6 w-6 text-emerald-400 group-hover:text-[#010e05] transition-colors duration-300" />,
       title: "Website Design",
-      desc: "Modern website design untuk UMKM agar bisnis terlihat jauh lebih terpercaya, estetik, dan relevan dengan tren masa kini.",
+      desc: "Modern website design untuk usaha lokal agar bisnis terlihat jauh lebih terpercaya, estetik, dan relevan dengan tren masa kini.",
     },
     {
-      icon: <Zap className="h-6 w-6 text-indigo-400 group-hover:text-white transition-colors duration-300" />,
+      icon: <Zap className="h-6 w-6 text-emerald-400 group-hover:text-[#010e05] transition-colors duration-300" />,
       title: "Fast Performance",
       desc: "Website yang dioptimasi penuh agar super cepat, ringan, dan sangat mobile-friendly untuk kenyamanan pelanggan Anda.",
     },
     {
-      icon: <Briefcase className="h-6 w-6 text-indigo-400 group-hover:text-white transition-colors duration-300" />,
+      icon: <Briefcase className="h-6 w-6 text-emerald-400 group-hover:text-[#010e05] transition-colors duration-300" />,
       title: "Business Branding",
-      desc: "Membantu UMKM naik kelas dengan tampilan visual digital yang premium guna meningkatkan value dan trust di mata customer.",
+      desc: "Membantu usaha lokal naik kelas dengan tampilan visual digital yang premium guna meningkatkan value dan trust di mata customer.",
     },
   ]
 
   return (
     <section 
       id="services" 
-      className="bg-black text-white px-4 sm:px-6 lg:px-8 py-24 sm:py-32 relative overflow-hidden"
+      className="text-white px-4 sm:px-6 lg:px-8 py-24 sm:py-32 relative overflow-hidden font-sans"
+      style={{ background: "#020f08" }} // Menyatu sempurna dengan bagian bawah komponen Hero
     >
       <div className="mx-auto max-w-7xl relative z-10">
 
@@ -56,7 +58,7 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="mb-4 text-xs sm:text-sm uppercase tracking-[0.25em] text-indigo-400 font-medium"
+            className="mb-4 text-xs sm:text-sm uppercase tracking-[0.25em] text-emerald-400 font-semibold"
           >
             Our Services
           </motion.p>
@@ -66,7 +68,7 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.2] bg-gradient-to-b from-white to-gray-400 bg-clip-text text-transparent"
+            className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.2] bg-gradient-to-b from-emerald-50 to-emerald-200 bg-clip-text text-transparent"
           >
             Helping local brands look <br className="hidden sm:inline" />
             more professional online.
@@ -86,25 +88,25 @@ export default function Services() {
               key={index}
               variants={cardVariants}
               whileHover={{ 
-                y: -8, 
-                backgroundColor: "rgba(255, 255, 255, 0.07)",
-                borderColor: "rgba(255, 255, 255, 0.2)"
+                y: -6, 
+                backgroundColor: "rgba(16, 185, 129, 0.06)", // Efek hover pendaran mint tipis yang friendly
+                borderColor: "rgba(52, 211, 153, 0.25)"
               }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="group rounded-3xl border border-white/5 bg-white/[0.03] p-8 backdrop-blur-md transition-all duration-300"
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
+              className="group rounded-2xl border border-emerald-500/10 bg-emerald-500/[0.02] p-8 backdrop-blur-md transition-all duration-300"
             >
-              {/* Icon Container */}
-              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 border border-indigo-500/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-indigo-600">
+              {/* Icon Container — Transisi warna berubah jadi solid emerald yang memuaskan */}
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-r group-hover:from-emerald-400 group-hover:to-teal-500 group-hover:shadow-[0_0_15px_rgba(16,185,129,0.4)]">
                 {service.icon}
               </div>
 
               {/* Title */}
-              <h3 className="text-xl sm:text-2xl font-semibold tracking-tight group-hover:text-indigo-300 transition-colors duration-300">
+              <h3 className="text-xl font-bold tracking-tight text-emerald-50 group-hover:text-emerald-300 transition-colors duration-300">
                 {service.title}
               </h3>
 
-              {/* Description */}
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
+              {/* Description — Kontras warna dinaikkan agar lebih user-friendly */}
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-emerald-100/60 group-hover:text-emerald-100/80 transition-colors duration-300">
                 {service.desc}
               </p>
             </motion.div>
