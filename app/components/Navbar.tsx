@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image"; // REQUIRED: Import komponen Image Next.js
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,11 +9,23 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 z-50 w-full border-b border-emerald-500/10 bg-[#020c07]/60 backdrop-blur-md transition-all duration-300 font-sans">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         
-        {/* Logo — Titik diganti warna Emerald Mint */}
-        <a href="#" className="group flex items-center gap-2">
-          <h1 className="text-xl font-extrabold tracking-wider text-emerald-50 transition duration-300 group-hover:text-emerald-200">
+        {/* Logo Area — Ukuran wadah diperbesar dan dioptimasi agar tidak burem */}
+        <a href="#" className="group flex items-center gap-3">
+          {/* UKURAN BARU: Naik ke h-12 w-12 (48px) & border dipertegas */}
+          <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-emerald-400/30 transition-transform duration-300 group-hover:scale-105 group-hover:border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.25)] bg-[#020c07]">
+            <Image
+              src="/Logo.png" // Mengarah langsung ke folder public/logo.png
+              alt="Local Space Studio Logo"
+              fill
+              sizes="48px" // Mengunci alokasi piksel agar tetap tajam di layar resolusi tinggi
+              className="object-contain p-0.5" // object-contain menjaga bentuk asli gambar tanpa distorsi/pecah
+              priority // Memaksa logo loading instan tanpa jeda blank
+            />
+          </div>
+          {/* Nama Brand di Samping Logo */}
+          <span className="text-sm font-extrabold tracking-wider text-emerald-50 transition duration-300 group-hover:text-emerald-300 hidden sm:block">
             Local Space<span className="text-emerald-400">.</span>Studio
-          </h1>
+          </span>
         </a>
 
         {/* Menu - Desktop Only (Kombinasi Hover Line Emerald) */}
@@ -88,7 +101,7 @@ export default function Navbar() {
           
           <hr className="border-emerald-500/10 my-1" />
           
-          {/* CTA Button di dalam Dropdown Mobile (Sinkron ke nomor WA Asli) */}
+          {/* CTA Button di dalam Dropdown Mobile */}
           <a
             href="https://wa.me/628872235587"
             target="_blank"
